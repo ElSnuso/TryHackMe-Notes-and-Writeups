@@ -102,3 +102,54 @@ Secure Shell, used to log into a remote machine over an encrypted connection.
 
 Usage:
 `ssh <user>@<host>`
+
+## whois
+Command-line client for querying domain registration info (registrar,
+dates, name servers, status) from WHOIS servers.
+
+Usage:
+`whois <domain>`
+
+## jq
+Command-line JSON processor. Formats and filters JSON output so it's
+readable, instead of one unbroken line.
+
+Usage:
+`<command> | jq .`
+
+## dig
+Modern DNS lookup tool. Queries a specified (or default) DNS server for
+records of a given type, shows TTL by default, cleaner output than nslookup.
+
+Usage:
+`dig [@server] <domain> [type]`
+
+## nslookup
+Older DNS lookup tool. Still common in older docs and on Windows.
+
+Usage:
+`nslookup -type=<type> <domain> [server]`
+
+## DNSDumpster
+Free web tool (dnsdumpster.com) that aggregates public DNS data (search
+engine caches, zone transfer databases, certificate records) to find
+subdomains without brute-forcing or touching the target. Also graphs
+relationships between subdomains, IPs, and mail servers.
+
+## crt.sh
+Free web search over Certificate Transparency logs. Every SSL/TLS cert
+issued gets logged publicly, and each one lists the domains it covers.
+Searching `%.domain.com` (the `%` is a wildcard) reveals subdomains, often
+far more than DNSDumpster alone. Fully passive, real-time.
+
+## Shodan
+Search engine for internet-connected devices (servers, IoT, cameras,
+routers, ICS, etc). Indexes banners and open ports/services collected from
+continuous internet-wide scanning. Free basic searches, account needed for
+some result panels.
+
+Useful filters:
+- `hostname:<domain>`
+- `org:"<name>"`
+- `port:<n> country:<code>`
+- `http.component:"<tech>"`

@@ -153,3 +153,35 @@ Useful filters:
 - `org:"<name>"`
 - `port:<n> country:<code>`
 - `http.component:"<tech>"`
+
+
+## ping
+Sends ICMP Echo Request packets to test if a host is reachable, and gets
+round-trip time back. First, lightweight check before deeper scanning.
+
+Usage:
+`ping -c <count> <host>` (Linux/macOS), `ping -n <count> <host>` (Windows)
+
+Flags I use:
+- `-c` / `-n` number of packets to send
+- `-4` / `-6` force IPv4/IPv6
+`-s` sets the size of the data carried by the ICMP echo request
+
+
+## traceroute
+Maps the hop-by-hop path to a target by exploiting the IP TTL field, each
+router along the way reveals itself when it drops a packet whose TTL hit 0.
+
+Usage:
+`traceroute <host>` (`tracert` on Windows)
+
+Flags I use:
+- `-T` use TCP instead of UDP (bypasses some UDP filters)
+- `-I` use ICMP instead
+
+## mtr
+"My Traceroute." Combines traceroute with continuous ping-like stats per
+hop (loss, latency), live instead of a one-time snapshot.
+
+Usage:
+`mtr <host>`

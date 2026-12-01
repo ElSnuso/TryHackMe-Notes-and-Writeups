@@ -212,3 +212,19 @@ Flags I use:
 - `-v` / `-vv` verbose output
 - `-k` keep listening after disconnect
 - `-6` listen on IPv6
+
+
+## ftp
+Command-line FTP client. Logs into an FTP server and handles the
+dual-connection architecture (control + data channel) that a plain tool
+like telnet can't manage for actual file transfers.
+
+Usage:
+`ftp <host>`
+
+Commands I use:
+- `USER` / `PASS` login
+- `ls` list files
+- `get <file>` download a file
+- `ascii` / `binary` switch transfer mode
+- `quit` / `bye` exit

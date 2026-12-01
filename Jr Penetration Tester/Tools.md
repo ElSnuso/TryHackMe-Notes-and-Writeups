@@ -185,3 +185,30 @@ hop (loss, latency), live instead of a one-time snapshot.
 
 Usage:
 `mtr <host>`
+
+
+## telnet
+Old remote-administration protocol/client (port 23), sends everything in
+cleartext. Mostly obsolete for actual use (SSH replaced it), but the client
+is still useful for manually connecting to any TCP port and reading the
+server's response (banner grabbing).
+
+Usage:
+`telnet <host> <port>`
+
+
+# netcat (nc)
+Flexible networking tool, works as a TCP/UDP client or server. Used for
+banner grabbing (like telnet, but more flexible), port probing, simple
+file transfers, and basic client-server communication.
+
+Usage:
+`nc <host> <port>` (client), `nc -lp <port>` (listen as server)
+
+Flags I use:
+- `-l` listen mode
+- `-p` port (must precede the number directly)
+- `-n` skip DNS resolution
+- `-v` / `-vv` verbose output
+- `-k` keep listening after disconnect
+- `-6` listen on IPv6

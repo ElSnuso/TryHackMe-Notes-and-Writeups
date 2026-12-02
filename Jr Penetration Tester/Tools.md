@@ -103,6 +103,38 @@ Secure Shell, used to log into a remote machine over an encrypted connection.
 Usage:
 `ssh <user>@<host>`
 
+Flags I use:
+- `-p` port
+- `-i` specific private key
+- `-J` jump host
+- `-L` local port forwarding
+- `-D` SOCKS proxy
+
+## sftp
+SSH-based file transfer, FTP-like interface over an encrypted SSH connection.
+
+Usage:
+`sftp user@host`
+
+## scp
+Secure copy over SSH. Being phased out in favor of sftp, but still common.
+
+Usage:
+`scp file user@host:/path/` or `scp user@host:/path/file ./`
+
+## ssh-keygen
+Generates an SSH key pair (private + public key).
+
+Usage:
+`ssh-keygen -t ed25519 -C "comment"`
+
+## rsync
+Syncs files/directories, only transferring changed parts. Often paired
+with SSH for secure, efficient large transfers.
+
+Usage:
+`rsync -avz -e ssh /local/ user@host:/remote/`
+
 ## whois
 Command-line client for querying domain registration info (registrar,
 dates, name servers, status) from WHOIS servers.
@@ -228,3 +260,43 @@ Commands I use:
 - `get <file>` download a file
 - `ascii` / `binary` switch transfer mode
 - `quit` / `bye` exit
+
+
+## tcpdump
+CLI packet capture tool. Reads raw network traffic, can filter by port/
+host and show packet contents in ASCII.
+
+Usage:
+`sudo tcpdump port <port> -A`
+
+Flags I use:
+- `-A` show packet contents in ASCII (readable cleartext)
+- `-w <file>` write capture to a file
+- `-r <file>` read a saved capture
+
+Useful tcpdump filters:
+
+sudo tcpdump port 110 -A # specific port
+sudo tcpdump host <IP> -A # specific host
+sudo tcpdump port 80 -A # HTTP (POST data can leak creds)
+sudo tcpdump port 21 -A # FTP
+sudo tcpdump -w capture.pcap # save to file
+tcpdump -r capture.pcap -A # read a saved capture
+
+
+## Hydra
+Fast password-attack tool for network services (FTP, SSH, POP3, IMAP,
+SMTP, HTTP, and more). Tries usernames/passwords from a list against a
+live service.
+
+Usage:
+`hydra -l <user> -P <wordlist> <target> <service>`
+
+Flags I use:
+- `-l` / `-L` single username / username list
+- `-p` / `-P` single password / password wordlist
+- `-s` non-default port
+- `-V` / `-vV` verbose
+- `-t` thread count
+- `-f` stop after first valid password found
+- `-w` wait time between connections

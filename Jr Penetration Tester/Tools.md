@@ -11,6 +11,17 @@ Flags I use:
 - `-sV` detect service versions
 - `-sC` runs Nmap's default scripts, pulling extra details (banners, auth methods, etc.)
 - `-oN ("file.name")` saves the output to a file, good habit for reporting later
+- `-sL` list targets that would be scanned, without scanning them
+- `-n` skip reverse-DNS resolution
+- `-iL <file>` read targets from a file
+- `-sn` ping scan only, no port scan
+- `-PR` ARP ping (same-subnet host discovery)
+- `-PE` ICMP echo ping (classic ping-based discovery)
+- `-PP` ICMP timestamp ping (fallback when echo is blocked)
+- `-PM` ICMP address mask ping (older, often unanswered now, but worth trying)
+- `-PS<ports>` TCP SYN ping (any reply = host up)
+- `-PA<ports>` TCP ACK ping (needs privileged mode)
+- `-PU<ports>` UDP ping (relies on ICMP port-unreachable from closed ports)
 
 
 ## Gobuster
@@ -300,3 +311,10 @@ Flags I use:
 - `-t` thread count
 - `-f` stop after first valid password found
 - `-w` wait time between connections
+
+## Masscan
+Very fast port/host scanner, similar idea to Nmap's discovery probes but
+built for scanning huge ranges quickly via an aggressive packet rate.
+
+Usage:
+`masscan <targets> -p<port(s)>`

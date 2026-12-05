@@ -22,6 +22,15 @@ Flags I use:
 - `-PS<ports>` TCP SYN ping (any reply = host up)
 - `-PA<ports>` TCP ACK ping (needs privileged mode)
 - `-PU<ports>` UDP ping (relies on ICMP port-unreachable from closed ports)
+- `-sT` TCP connect scan (full handshake, works without privileges)
+- `-F` fast mode, scan only top 100 ports instead of 1000
+- `-r` scan ports in consecutive order instead of randomized
+- `-sS` TCP SYN scan (half-open, default for privileged users, quieter 
+  than `-sT`)
+  - `-p<ports>` specify ports (list, range, or `-` for all 65535)
+- `-T<0-5>` timing template (0=paranoid/slowest, 5=insane/fastest, default 3)
+- `--min-rate` / `--max-rate <n>` control packets per second
+- `--min-parallelism` / `--max-parallelism <n>` control concurrent probes
 
 
 ## Gobuster
@@ -318,3 +327,19 @@ built for scanning huge ranges quickly via an aggressive packet rate.
 
 Usage:
 `masscan <targets> -p<port(s)>`
+
+
+## Basic Linux navigation
+- `pwd` print current directory
+- `ls` list directory contents (`-l` detailed, `-a` show hidden files)
+- `cd <dir>` change directory
+- `cat <file>` print a file's contents
+- `less <file>` scroll through a file (q to quit)
+- `whoami` current user
+- `hostname` machine's network name
+- `uptime -p` how long the system has been running, human-readable
+- `lsb_release -a` Linux distro/version info
+- `free -h` memory usage (human-readable)
+- `df -h` disk usage (human-readable)
+- `systemctl status [service]` service status (system-wide, or one specific service)
+- `|` (pipe) sends one command's output into another as input

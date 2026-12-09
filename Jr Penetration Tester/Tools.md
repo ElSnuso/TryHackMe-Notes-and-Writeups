@@ -8,7 +8,7 @@ and versions behind them. Used at the start of almost every engagement.
 
 Flags I use:
 - `-p-` scan all 65535 ports
-- `-sV` detect service versions
+- `-sV` detect service versions, needs the full TCP handshake, so it can't be stealth.
 - `-sC` runs Nmap's default scripts, pulling extra details (banners, auth methods, etc.)
 - `-oN ("file.name")` saves the output to a file, good habit for reporting later
 - `-sL` list targets that would be scanned, without scanning them
@@ -31,6 +31,34 @@ Flags I use:
 - `-T<0-5>` timing template (0=paranoid/slowest, 5=insane/fastest, default 3)
 - `--min-rate` / `--max-rate <n>` control packets per second
 - `--min-parallelism` / `--max-parallelism <n>` control concurrent probes
+- `-sN` Null scan (no flags, works against stateless firewalls)
+- `-sF` FIN scan (FIN flag only)
+- `-sX` Xmas scan (FIN+PSH+URG, same logic as Null/FIN)
+- `-sM` Maimon scan (FIN+ACK, only works on some BSD-derived systems)
+- `-sA` ACK scan (ACK only, maps firewall rules, not open ports)
+- `-sW` Window scan (like ACK but reads TCP Window field in RST replies)
+- `--scanflags <FLAGS>` Custom scan, set any TCP flag combo (e.g. RSTSYNFIN)
+- `-S <IP>` Spoof the source IP (only useful if you can capture the replies)
+- `-e <iface>` Choose the network interface
+- `-Pn` Skip host discovery, treat the host as up
+- `--spoof-mac <MAC>` Spoof the source MAC (same local network only)
+- `-D <IP,IP,ME>` Decoy scan, hide your IP among fake ones (`RND` = random IP, `ME` = your real IP)
+- `-sI <ZOMBIE_IP>` Idle (zombie) scan, scan through an idle host so your IP never reaches the target
+- `--reason` Show why Nmap decided a host is up or a port is in a given state
+- `-v` / `-vv` More verbose output (`-vv` shows each discovered port and scan phases)
+- `-d` / `-dd` Debugging output, much more detail than `-vv`
+- `--version-intensity <0-9>` How hard `-sV` tries to identify the version (0 lightest, 9 most complete)
+- `--version-light` Same as intensity 2
+- `--version-all` Same as intensity 9
+- `-O` OS detection (needs root; result is a guess, can be "No exact OS matches")
+- `--traceroute` Show the routers between you and the target (starts with a high TTL and decrements, opposite of normal traceroute)
+- `--script "<NAME>"` Run a specific NSE script or a pattern (e.g. `"ftp*"`), or a whole category (e.g. `--script=vuln`)
+- `-oG <FILE>` Save in grepable format (one line per host, easy to `grep`)
+- `-oX <FILE>` Save in XML format (for processing in other programs)
+- `-oA <NAME>` Save in all three formats at once (normal, grepable, XML)
+- `-oS <FILE>` Script kiddie format (just for fun, not useful)
+- `-A` Aggressive shortcut, same as `-sV -O -sC --traceroute` (loud, not for stealth)
+
 
 
 ## Gobuster
@@ -40,7 +68,7 @@ and reports the ones that exist. Used to find hidden pages and directories.
 Flags I use:
 - `dir` directory mode
 - `-w` wordlist
-- `-x` extra file extensions
+- `-x <ext>` Also try each wordlist name with this file extension (e.g. `-x env` finds `config.env`)
 
 ## curl
 Command-line HTTP client. Sends a request to a URL and shows the raw response,

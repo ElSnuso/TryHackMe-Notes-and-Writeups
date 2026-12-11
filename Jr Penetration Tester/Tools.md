@@ -371,3 +371,19 @@ Usage:
 - `df -h` disk usage (human-readable)
 - `systemctl status [service]` service status (system-wide, or one specific service)
 - `|` (pipe) sends one command's output into another as input
+
+
+## Browser DevTools
+
+Built-in developer tools in the browser (open with F12, or right-click and Inspect). I use them to look at a page in detail without any extra software.
+
+Parts I use:
+- Inspector: live view of the page's HTML/CSS, where I can edit elements and styles (changes are local only, a refresh resets them).
+- Debugger (called Sources in Chrome): shows all JS files the page loads. Pretty Print (`{ }` icon) un-minifies a file so it's readable. Click a line number to set a breakpoint, which pauses the script there when the page runs. 
+- Network: lists every request the page makes (files, AJAX calls). Click a request to see its URL, headers, cookies and response. The trash can icon clears the list. 
+- Storage (Application in Chrome): shows what the site saves in my browser: Local Storage, Session Storage, Cookies, Cache Storage. For cookies I check the `HttpOnly`, `Secure` and `SameSite` flags.
+
+
+Things I do with it:
+- Right-click an element, Inspect, then click a CSS value (like `display: block`) to change it, for example to `none` to hide a blocker.
+- `view-source:<URL>` in the address bar shows the raw page source.

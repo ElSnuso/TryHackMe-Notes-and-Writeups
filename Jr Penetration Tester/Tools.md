@@ -95,6 +95,14 @@ Flags I use:
 - `-s` silent mode, hides the progress output
 - `-b "NAME=value"` send a cookie, so the request is made as a logged-in user
 - `-v` verbose output, shows the request and response headers
+- `-I` headers only (HEAD request), useful for fingerprinting
+- `-c <file>` save cookies to a file
+- `-b <file>` send cookies from a file
+- `-X <METHOD>` set the HTTP method (GET, POST, etc.)
+- `-H "<header>"` add a custom header
+- `-d '<data>'` send request body data (e.g. JSON with `-H "Content-Type: application/json"`)
+- `--path-as-is` send the URL exactly as typed, without normalizing sequences like ../ or %2e (needed for path traversal payloads)
+- `--data '<data>'` as POST body (also sends the request as POST automatically)
 
 ## grep
 Searches text for lines that match a pattern. I pipe the output of other
@@ -423,3 +431,30 @@ Browser extension (and online tool) that identifies the technologies a website u
 ## Wayback Machine
 
 Internet archive (web.archive.org) with snapshots of sites over time. I use it to find old or removed pages, login forms and endpoints.
+
+## Next.js fingerprints
+
+Signals that an app runs Next.js (App Router):
+- X-Powered-By: Next.js header
+- window.__next_f in a script tag (App Router only)
+- static files under /_next/static/chunks/
+- x-middleware-next / x-middleware-rewrite headers
+- a protected route redirecting with 307 to /login
+
+
+## Django fingerprints
+
+Signals that an app runs Django:
+- Server: WSGIServer/0.2 CPython/X.X.X header
+- csrftoken cookie
+- X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: same-origin together (SecurityMiddleware)
+- hidden csrfmiddlewaretoken field in POST forms
+- /admin/ panel reachable by default
+
+## Nikto
+
+Automated web server scanner. Probes a target, reads response headers and checks against known vulnerabilities and misconfigurations. Good first pass before manual testing.
+
+```
+nikto -h <URL>
+```

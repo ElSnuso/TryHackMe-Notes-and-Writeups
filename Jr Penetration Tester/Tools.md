@@ -69,6 +69,21 @@ Flags I use:
 - `dir` directory mode
 - `-w` wordlist
 - `-x <ext>` Also try each wordlist name with this file extension (e.g. `-x env` finds `config.env`)
+- `-u <URL>` target URL (required)
+- `dns` / `vhost` modes: subdomain and virtual host enumeration
+- `-t <n>` number of threads (default 10, more is faster)
+- `-o <file>` save results to a file
+- `--delay <time>` wait between requests (for rate-limited servers)
+- `-r` follow redirects
+- `-k` skip TLS certificate verification
+- `-s <codes>` only show certain status codes (e.g. `-s 200,301`)
+- `-d <domain>` target domain (dns mode)
+- `-i` show IPs the subdomains resolve to (dns mode)
+- `-r <server>` use a custom DNS resolver (dns mode)
+- `--wildcard` keep going even when wildcard DNS is detected (dns mode)
+- `--domain <domain>` target domain (vhost mode)
+- `--append-domain` add the domain after each wordlist word (vhost mode)
+- `--exclude-length <range>` hide responses of a given size, to cut false positives (vhost mode)
 
 ## curl
 Command-line HTTP client. Sends a request to a URL and shows the raw response,
@@ -79,6 +94,7 @@ Flags I use:
 - `-I` headers only
 - `-s` silent mode, hides the progress output
 - `-b "NAME=value"` send a cookie, so the request is made as a logged-in user
+- `-v` verbose output, shows the request and response headers
 
 ## grep
 Searches text for lines that match a pattern. I pipe the output of other
@@ -387,3 +403,23 @@ Parts I use:
 Things I do with it:
 - Right-click an element, Inspect, then click a CSS value (like `display: block`) to change it, for example to `none` to hide a blocker.
 - `view-source:<URL>` in the address bar shows the raw page source.
+
+## Google dorks
+
+Advanced Google search operators for finding content indexed from a target.
+
+Operators I use:
+- `site:<domain>` limit results to one domain
+- `inurl:<word>` word in the URL
+- `filetype:<ext>` specific file type
+- `intitle:<word>` word in the page title
+- `intext:<word>` word in the page body
+- `cache:<domain>` Google's cached version of a page
+
+## Wappalyzer
+
+Browser extension (and online tool) that identifies the technologies a website uses: frameworks, CMS, CDN, analytics, and often version numbers. Handy for finding known vulnerabilities for a specific version.
+
+## Wayback Machine
+
+Internet archive (web.archive.org) with snapshots of sites over time. I use it to find old or removed pages, login forms and endpoints.

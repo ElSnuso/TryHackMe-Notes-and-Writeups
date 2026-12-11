@@ -84,6 +84,7 @@ Flags I use:
 - `--domain <domain>` target domain (vhost mode)
 - `--append-domain` add the domain after each wordlist word (vhost mode)
 - `--exclude-length <range>` hide responses of a given size, to cut false positives (vhost mode)
+- `-x <ext1,ext2>` append extensions to each wordlist entry (e.g. `-x bak,txt`)
 
 ## curl
 Command-line HTTP client. Sends a request to a URL and shows the raw response,
@@ -103,6 +104,8 @@ Flags I use:
 - `-d '<data>'` send request body data (e.g. JSON with `-H "Content-Type: application/json"`)
 - `--path-as-is` send the URL exactly as typed, without normalizing sequences like ../ or %2e (needed for path traversal payloads)
 - `--data '<data>'` as POST body (also sends the request as POST automatically)
+- `-sI` quiet + HEAD request combined: headers only, no progress bar, no body
+
 
 ## grep
 Searches text for lines that match a pattern. I pipe the output of other
@@ -458,3 +461,7 @@ Automated web server scanner. Probes a target, reads response headers and checks
 ```
 nikto -h <URL>
 ```
+
+## Python HTTP server
+
+Built-in one-command file server (`python3 -m http.server <port>`), often left running by accident. No auth, no access control, serves the whole directory including dotfiles. I check for directory listings, `.env` files and stray archives.

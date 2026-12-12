@@ -105,6 +105,9 @@ Flags I use:
 - `--path-as-is` send the URL exactly as typed, without normalizing sequences like ../ or %2e (needed for path traversal payloads)
 - `--data '<data>'` as POST body (also sends the request as POST automatically)
 - `-sI` quiet + HEAD request combined: headers only, no progress bar, no body
+- `python3 -m json.tool` : pipe JSON output into it to pretty-print (e.g. `curl -s <url> | python3 -m json.tool`)
+- `-X OPTIONS` : ask the server which HTTP methods it supports (WebDAV check, grep for `Allow:` / `DAV:`)
+- `-w "%{http_code}"` with `-o /dev/null` : print only the status code
 
 
 ## grep
@@ -443,6 +446,7 @@ Signals that an app runs Next.js (App Router):
 - static files under /_next/static/chunks/
 - x-middleware-next / x-middleware-rewrite headers
 - a protected route redirecting with 307 to /login
+- Express fingerprint: `X-Powered-By: Express` header, no `Server` header, JSON responses
 
 
 ## Django fingerprints
@@ -454,14 +458,21 @@ Signals that an app runs Django:
 - hidden csrfmiddlewaretoken field in POST forms
 - /admin/ panel reachable by default
 
-## Nikto
-
-Automated web server scanner. Probes a target, reads response headers and checks against known vulnerabilities and misconfigurations. Good first pass before manual testing.
-
-```
-nikto -h <URL>
-```
+### Nikto
+Web server scanner, checks known misconfigs, outdated software, missing headers. Loud, not for stealth.
+Flags I use:
+- `-h <target>` : target host/URL
+- `-nointeractive` : suppress prompts, run unattended
+- `-Tuning <codes>` : restrict which check categories run (codes are concatenated, not comma-separated), e.g. `-Tuning 123` for a quick common-findings scan
 
 ## Python HTTP server
 
 Built-in one-command file server (`python3 -m http.server <port>`), often left running by accident. No auth, no access control, serves the whole directory including dotfiles. I check for directory listings, `.env` files and stray archives.
+
+
+### Nginx
+Reverse proxy / load balancer / static file server, common in front of app servers.
+- `server_tokens off;` : config directive to stop leaking version in headers and error pages
+- `autoindex on;` : config directive that turns on directory listing for a location
+- `/nginx_status` (stub_status module) : live connection metrics, should be localhost-only
+- Config lives in `/etc/nginx/sites-available/` on Ubuntu

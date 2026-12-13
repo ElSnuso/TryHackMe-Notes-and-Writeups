@@ -108,6 +108,10 @@ Flags I use:
 - `python3 -m json.tool` : pipe JSON output into it to pretty-print (e.g. `curl -s <url> | python3 -m json.tool`)
 - `-X OPTIONS` : ask the server which HTTP methods it supports (WebDAV check, grep for `Allow:` / `DAV:`)
 - `-w "%{http_code}"` with `-o /dev/null` : print only the status code
+- `--ntlm` — use NTLM authentication (challenge-response handshake, doesn't send the password in plaintext)
+- `-T <file>` — upload a file via PUT to the target URL
+- `-G` — force GET with `--data-urlencode` (instead of POST)
+- `--data-urlencode 'key=value'` — add a parameter to the URL, auto-encoded
 
 
 ## grep
@@ -476,3 +480,7 @@ Reverse proxy / load balancer / static file server, common in front of app serve
 - `autoindex on;` : config directive that turns on directory listing for a location
 - `/nginx_status` (stub_status module) : live connection metrics, should be localhost-only
 - Config lives in `/etc/nginx/sites-available/` on Ubuntu
+
+
+### PowerShell one-liner reverse shell
+Not a separate tool, just a command pattern — uses TCPClient plus a read/write loop over the byte stream to get an interactive PowerShell session through a reverse connection. Flags: `-NoP` (skip profile), `-NonI` (non-interactive), `-W Hidden` (hide window), `-Exec Bypass` (override script execution policy).

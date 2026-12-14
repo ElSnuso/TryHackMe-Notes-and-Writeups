@@ -484,3 +484,14 @@ Reverse proxy / load balancer / static file server, common in front of app serve
 
 ### PowerShell one-liner reverse shell
 Not a separate tool, just a command pattern — uses TCPClient plus a read/write loop over the byte stream to get an interactive PowerShell session through a reverse connection. Flags: `-NoP` (skip profile), `-NonI` (non-interactive), `-W Hidden` (hide window), `-Exec Bypass` (override script execution policy).
+
+
+## Burp Suite
+
+Proxy-based tool for testing web apps. It sits between the browser and the site, so I can see, change and resend the requests.
+
+**Flags I use** (here, buttons and shortcuts instead of flags)
+- Proxy → intercept: catch a request before it reaches the server
+- `Ctrl + R` / right-click → *Send to Repeater*: send a captured request to Repeater
+- Repeater → Send: send the (edited) request again and read the response
+- Repeater history arrows: go back and forward through my edits

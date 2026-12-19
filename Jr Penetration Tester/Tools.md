@@ -490,8 +490,19 @@ Not a separate tool, just a command pattern — uses TCPClient plus a read/write
 
 Proxy-based tool for testing web apps. It sits between the browser and the site, so I can see, change and resend the requests.
 
-**Flags I use** (here, buttons and shortcuts instead of flags)
+**Flags I use** 
 - Proxy → intercept: catch a request before it reaches the server
 - `Ctrl + R` / right-click → *Send to Repeater*: send a captured request to Repeater
 - Repeater → Send: send the (edited) request again and read the response
 - Repeater history arrows: go back and forward through my edits
+
+
+### Burp Collaborator (inside Burp Suite)
+
+A Burp feature that gives me a unique domain and logs every DNS or HTTP request made to it. I use it to catch callbacks for out-of-band attacks, for example out-of-band SQL injection where the database sends data to my domain.
+
+How I use it: copy the Collaborator domain into the payload, send the request, then check the Collaborator tab for incoming DNS/HTTP hits.
+
+### Interactsh
+
+A free tool from ProjectDiscovery that does the same job as Burp Collaborator: it gives me a unique domain and shows any DNS/HTTP requests made to it. It can also be self-hosted. I use it as an alternative when I want to catch out-of-band callbacks without Burp.
